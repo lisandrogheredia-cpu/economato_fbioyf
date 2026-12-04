@@ -19,33 +19,80 @@ def verificar_password():
     else:
         st.error("❌ Contraseña incorrecta. Intentá de nuevo.")
 
-
 if not st.session_state.autenticado:
     st.title("🔒 Acceso al Sistema de Economato")
-    st.text_input("Contraseña:", type="password", key="input_pass", width= 150, on_change=verificar_password)
+    st.text_input("Contraseña:", type="password", key="input_pass", width= 250, on_change=verificar_password)
     st.button("Ingresar", on_click=verificar_password)
     st.stop()
 
 # --- CONEXIÓN A BASE DE DATOS ---
 conn = st.connection("postgresql", type="sql")
 
-# --- 2. MENÚ LATERAL ---
-st.sidebar.title("📦 Economato")
-st.sidebar.success("Sesión Admin activa")
-opcion = st.sidebar.radio(
-    "Navegación:",
-    [
-        "📤 Registrar Retiro",
-        "📄 Cargar Orden de Compra (PDF)",
-        "📊 Stock Actual",
-        "👥 Personal Autorizado",
-        "📋 Historial de Movimientos"
-    ]
-)
+# --- ESTILOS CSS PERSONALIZADOS PARA LA SIDEBAR ---
+st.markdown("""
+    <style>
+        
+        [data-testid="stSidebar"] {
+            background: linear-gradient(180deg, #1E1B4B 0%, #312E81 100%);
+            border-right: 1px solid #4338CA;
+        }
+        
+        [data-testid="stSidebar"] * {
+            color: #F8FAFC !important;
+        }
+        
+        [data-testid="stSidebar"] div[role="radiogroup"] > label {
+            background-color: rgba(255, 255, 255, 0.08);
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-bottom: 6px;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+        [data-testid="stSidebar"] div[role="radiogroup"] > label:hover {
+            background-color: rgba(255, 255, 255, 0.18);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        [data-testid="stSidebar"] .stButton > button {
+            background-color: #DC2626 !important;
+            color: white !important;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        [data-testid="stSidebar"] .stButton > button:hover {
+            background-color: #B91C1C !important;
+        }
+    </style>
+""", unsafe_allow_html=True)
 
-if st.sidebar.button("Cerrar sesión"):
-    st.session_state.autenticado = False
-    st.rerun()
+# --- 2. MENÚ LATERAL ---
+with st.sidebar:
+    # Encabezado institucional limpio
+    st.markdown("## 📦 Economato")
+    st.caption("Sistema de Gestión de Inventario")
+    st.divider()
+
+    opcion = st.radio(
+        "MENÚ PRINCIPAL",
+        [
+            "📊 Stock Actual",
+            "📤 Registrar Retiro",
+            "📄 Cargar Orden de Compra (PDF)",            
+            "📋 Historial de Movimientos",
+            "👥 Personal Autorizado"
+        ],
+        label_visibility="collapsed"  # Oculta el título redundante del radio
+    )
+
+    st.divider()
+
+    # Indicador rápido de estado en la parte inferior
+    st.markdown("🟢 **Sesión:** Administrador")
+    if st.button("🚪 Cerrar sesión", use_container_width=True):
+        st.session_state.autenticado = False
+        st.rerun()
 
 # --- FUNCIÓN EXTRACTORA DE PDF (SIU-DIAGUITA) ---
 def parsear_numero_ar(valor_str):
@@ -87,7 +134,7 @@ def extraer_datos_oc(archivo_pdf):
 # VISTA 1: REGISTRAR RETIRO DE ARTÍCULOS (MÚLTIPLE)
 # ==========================================
 if opcion == "📤 Registrar Retiro":
-    st.title("📤 Registrar Salida / Retiro de Artículos")
+    st.title("📤 Retiro de Artículos")
 
     # Inicializamos el carrito de retiro en la memoria de sesión
     if "carrito_retiro" not in st.session_state:
@@ -227,9 +274,6 @@ if opcion == "📤 Registrar Retiro":
                         st.error("❌ Error al registrar la entrega:")
                         st.code(str(e))
 
-# ==========================================
-# VISTA 2: CARGAR ORDEN DE COMPRA (PDF)
-# ==========================================
 # ==========================================
 # VISTA 2: CARGAR ORDEN DE COMPRA (PDF)
 # ==========================================
