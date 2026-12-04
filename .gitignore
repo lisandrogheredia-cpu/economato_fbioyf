@@ -1,0 +1,9 @@
+# Entorno virtual de Python (pesa mucho y no se sube)
+venv/
+__pycache__/
+
+# Contraseñas y credenciales locales (NUNCA se suben a GitHub)
+.streamlit/secrets.toml
+
+# PDFs de prueba que tengas en la carpeta
+*.pdf
