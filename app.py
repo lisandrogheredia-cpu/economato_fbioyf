@@ -6,7 +6,7 @@ from sqlalchemy import text
 
 st.set_page_config(page_title="Economato - Control de Inventario", page_icon="📦", layout="wide")
 
-# --- 1. CONTROL DE ACCESO (LOGIN) ---
+
 # --- 1. CONTROL DE ACCESO (LOGIN) ---
 if "autenticado" not in st.session_state:
     st.session_state.autenticado = False
@@ -22,7 +22,7 @@ def verificar_password():
         st.error("❌ Contraseña incorrecta. Intentá de nuevo.")
 
 if not st.session_state.autenticado:
-    st.title("🔒 Acceso al Sistema de Economato")
+    st.title("🔒 Acceso a Economato")
     col1, _ = st.columns([1, 2])
     with col1:
         st.text_input("Contraseña:", type="password", key="input_pass", on_change=verificar_password)
