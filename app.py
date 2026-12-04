@@ -6,16 +6,17 @@ from sqlalchemy import text
 
 st.set_page_config(page_title="Economato - Control de Inventario", page_icon="📦", layout="wide")
 
-# --- 1. CONTROL DE ACCESO (LOGIN) ---
+i# --- 1. CONTROL DE ACCESO (LOGIN) ---
 if "autenticado" not in st.session_state:
     st.session_state.autenticado = False
 
 PASSWORD_ADMIN = st.secrets["auth"]["admin_password"]
 
 def verificar_password():
-    if st.session_state["input_pass"] == PASSWORD_ADMIN:
+    clave_ingresada = st.session_state.get("input_pass", "")
+    if clave_ingresada == PASSWORD_ADMIN:
         st.session_state.autenticado = True
-        del st.session_state["input_pass"]
+        st.session_state["input_pass"] = ""
     else:
         st.error("❌ Contraseña incorrecta. Intentá de nuevo.")
 
